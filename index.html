@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman STS Informatika X</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#0EA5E9',
+                        light: '#F8FAFC',
+                        dark: '#1E293B',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        .clean-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            transition: all 0.3s ease;
+        }
+        .clean-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-5px);
+            border-color: #93C5FD;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased relative selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2 text-xl font-bold text-slate-800">
+                    <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-graduation-cap text-sm"></i>
+                    </div>
+                    <span>InfoTech<span class="text-blue-600">X</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6 text-slate-600">
+                        <a href="#home" class="hover:text-blue-600 font-medium transition">Beranda</a>
+                        <a href="#materi-1" class="hover:text-blue-600 font-medium transition">Sistem Komputer</a>
+                        <a href="#materi-2" class="hover:text-blue-600 font-medium transition">Jaringan & Internet</a>
+                        <a href="#tips" class="hover:text-blue-600 font-medium transition">Strategi Ujian</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        <!-- Hero Section -->
+        <section id="home" class="text-center py-16 animate-fade-in-up">
+            <div class="inline-flex items-center bg-blue-50 text-blue-700 rounded-full px-4 py-1.5 text-sm font-semibold mb-6 border border-blue-100">
+                <span class="flex w-2 h-2 bg-blue-600 rounded-full mr-2 animate-pulse"></span>
+                Persiapan STS Genap 2025-2026
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 text-slate-900">
+                Bedah Tuntas Materi <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Informatika Kelas X</span>
+            </h1>
+            <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Rangkuman detail berdasarkan kisi-kisi resmi SMA Hangtuah 2 Sidoarjo. Disusun khusus untuk menaklukkan soal analisis tingkat tinggi (C4).
+            </p>
+            
+            <!-- Exam Info Badges -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <div class="bg-white border border-slate-200 shadow-sm px-5 py-3 rounded-xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-500 font-semibold uppercase">Total Soal</p>
+                        <p class="font-bold text-slate-800">30 Butir</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 shadow-sm px-5 py-3 rounded-xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-brain"></i></div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-500 font-semibold uppercase">Tingkat Kognitif</p>
+                        <p class="font-bold text-slate-800">C4 (Evaluasi)</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 shadow-sm px-5 py-3 rounded-xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center text-lg"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-500 font-semibold uppercase">Format Soal</p>
+                        <p class="font-bold text-slate-800">PG, PGK, BS, MJD, IJS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAB 1: Sistem Komputer -->
+        <section id="materi-1" class="py-12 reveal">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-blue-600/30">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Bab 1: Sistem Komputer</h2>
+                    <p class="text-slate-500 text-sm">Fokus pada interaksi Hardware, Software, & Pengguna (Brainware)</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Perangkat Internal -->
+                <div class="clean-card p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-memory text-blue-500 mr-2"></i> Perangkat Internal
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">Komponen yang berada di dalam casing CPU. Biasanya soal akan menyajikan <b>gambar</b> dan kamu harus mengevaluasi fungsinya.</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><b>Processor (CPU):</b> Otak komputer, melakukan pemrosesan data utama.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><b>Motherboard:</b> Papan sirkuit utama tempat semua komponen (RAM, CPU, VGA) tertancap dan saling berkomunikasi.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><b>RAM (Random Access Memory):</b> Penyimpanan <i>sementara</i>. Data hilang jika komputer mati (Volatile). Makin besar RAM, makin banyak aplikasi bisa dibuka bersamaan.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><b>Storage (SSD/HDD):</b> Penyimpanan <i>permanen</i>. SSD jauh lebih cepat dalam booting OS dibanding HDD.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><b>Power Supply (PSU):</b> Mengubah arus listrik rumah (AC) menjadi arus searah (DC) untuk menghidupkan komponen.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Perangkat Eksternal -->
+                <div class="clean-card p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-print text-purple-500 mr-2"></i> Perangkat Eksternal (Peripheral)
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">Perangkat yang dihubungkan dari luar casing (via port USB, HDMI, dll). Dibagi menjadi 3 jenis utama:</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start"><i class="fa-solid fa-arrow-right-to-bracket text-blue-500 mt-1 mr-2"></i> <span><b>Input Device (Masukan):</b> Memasukkan perintah/data ke komputer. <br><i>Contoh:</i> Keyboard, Mouse, Scanner, Microphone, Webcam.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-arrow-right-from-bracket text-orange-500 mt-1 mr-2"></i> <span><b>Output Device (Keluaran):</b> Menampilkan hasil pemrosesan data. <br><i>Contoh:</i> Monitor (Visual), Printer (Cetak fisik), Speaker (Suara), Proyektor.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-hard-drive text-slate-500 mt-1 mr-2"></i> <span><b>Storage Peripheral:</b> Media simpan portabel. <br><i>Contoh:</i> Flashdisk, Harddisk Eksternal.</span></li>
+                    </ul>
+                </div>
+
+                <!-- OS & Mekanisme -->
+                <div class="clean-card p-6 rounded-2xl md:col-span-2">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-gears text-slate-700 mr-2"></i> Mekanisme & Sistem Operasi (OS)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="text-sm text-slate-700">
+                            <p class="mb-2">Sistem Operasi (OS) seperti <b>Windows, macOS, atau Linux</b> adalah perangkat lunak sistem yang paling krusial. Peran utamanya:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>Manajemen Sumber Daya:</b> Mengatur pemakaian memori (RAM) dan Processor untuk tiap aplikasi yang berjalan.</li>
+                                <li><b>Penghubung (Interface):</b> Menjembatani bahasa mesin (Hardware) agar bisa digunakan dengan mudah oleh manusia (Brainware) melalui antarmuka visual (GUI).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-slate-800 mb-2 text-sm"><i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> Tips Analisis Soal (C4):</h4>
+                            <p class="text-xs text-slate-600 italic">"Jika muncul soal cerita tentang komputer yang tiba-tiba melambat saat membuka banyak tab browser, evaluasinya kemungkinan besar mengarah pada kapasitas RAM yang penuh atau Processor yang overheating, bukan pada OS-nya."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAB 2: Jaringan & Internet -->
+        <section id="materi-2" class="py-12 reveal">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-cyan-500 text-white rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/30">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Bab 2: Jaringan Komputer & Internet</h2>
+                    <p class="text-slate-500 text-sm">Fokus pada konektivitas perangkat, komunikasi data, & enkripsi keamanan.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Konektivitas Internet -->
+                <div class="clean-card p-6 rounded-2xl md:col-span-2">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-network-wired text-cyan-500 mr-2"></i> Konektivitas Lokal & Internet
+                    </h3>
+                    <div class="space-y-4 text-sm text-slate-700">
+                        <div class="bg-blue-50/50 p-3 rounded-lg">
+                            <strong class="text-blue-700 flex items-center gap-2"><i class="fa-solid fa-ethernet"></i> Jaringan Kabel (Wired)</strong>
+                            <p class="mt-1">Menggunakan fisik kabel. Keunggulannya: <b>Koneksi sangat stabil dan cepat</b>, minim gangguan sinyal. Cocok untuk PC Lab atau server.</p>
+                            <ul class="list-disc pl-5 mt-1 text-slate-600 text-xs">
+                                <li><b>LAN (Local Area Network):</b> Skala kecil (satu gedung/ruangan). Pakai kabel UTP.</li>
+                                <li><b>Fiber Optic:</b> Mentransmisikan data menggunakan cahaya. Sangat cepat (biasanya dipakai ISP penyedia internet).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-cyan-50/50 p-3 rounded-lg">
+                            <strong class="text-cyan-700 flex items-center gap-2"><i class="fa-solid fa-wifi"></i> Jaringan Nirkabel (Wireless)</strong>
+                            <p class="mt-1">Tanpa kabel fisik, menggunakan gelombang radio. Keunggulannya: <b>Mobilitas tinggi dan praktis</b>, namun rentan gangguan hambatan (tembok/cuaca).</p>
+                            <ul class="list-disc pl-5 mt-1 text-slate-600 text-xs">
+                                <li><b>Wi-Fi (WLAN):</b> Jangkauan menengah untuk rumah/kantor.</li>
+                                <li><b>Bluetooth:</b> Jangkauan sangat dekat (WPAN), untuk pairing perangkat (earphone, transfer file HP).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komunikasi via Ponsel -->
+                <div class="clean-card p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-mobile-screen text-indigo-500 mr-2"></i> Komunikasi via Ponsel
+                    </h3>
+                    <p class="text-sm text-slate-700 mb-3">Ponsel pintar menggunakan BTS (Base Transceiver Station) jaringan seluler untuk terkoneksi internet (4G/5G).</p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                        <strong class="text-sm text-slate-800 block mb-1">Tethering / Hotspot</strong>
+                        <p class="text-xs text-slate-600">Ponsel menerima internet dari jaringan seluler, kemudian memancarkannya kembali via Wi-Fi/Bluetooth agar perangkat lain (laptop/tablet) bisa ikut terkoneksi internet.</p>
+                    </div>
+                </div>
+
+                <!-- Keamanan & Enkripsi -->
+                <div class="clean-card p-6 rounded-2xl md:col-span-3">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 border-slate-100">
+                        <i class="fa-solid fa-shield-halved text-green-500 mr-2"></i> Proteksi & Enkripsi Data
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 items-center">
+                        <div class="text-sm text-slate-700">
+                            <p class="mb-2"><b>Enkripsi</b> adalah proses mengacak data menjadi kode rahasia agar tidak bisa dibaca oleh peretas (hacker) saat kita terhubung ke jaringan.</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><b>Di Jaringan Lokal (Wi-Fi):</b> Penggunaan <i>Password</i> dan protokol keamanan seperti <b>WPA2 / WPA3</b> pada router Wi-Fi rumah.</li>
+                                <li><b>Di Website (Internet):</b> Menggunakan <b>HTTPS</b> (gembok hijau di URL) yang mengenkripsi data saat kita login atau memasukkan password, berbeda dengan HTTP yang tidak aman.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 border border-red-100 p-4 rounded-xl">
+                            <h4 class="font-bold text-red-700 mb-2 flex items-center gap-2 text-sm"><i class="fa-solid fa-circle-exclamation"></i> Literasi Kasus (Contoh C4):</h4>
+                            <p class="text-xs text-red-900 leading-relaxed">
+                                "Siswa A menggunakan Wi-Fi Publik gratis di kafe tanpa password untuk login ke M-Banking. Tiba-tiba saldonya hilang." <br><br>
+                                <b>Evaluasi:</b> Wi-Fi publik seringkali tidak memiliki sistem <i>enkripsi lokal</i>, sehingga data (username/password) yang dikirim perangkat Siswa A ditangkap (sniffing) oleh peretas di jaringan yang sama.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Ujian Section -->
+        <section id="tips" class="py-12 reveal">
+            <div class="bg-gradient-to-br from-blue-600 to-cyan-600 rounded-3xl p-8 md:p-12 relative overflow-hidden text-white shadow-xl shadow-blue-500/20">
+                <!-- Decorative element -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+                
+                <h2 class="text-3xl font-bold mb-8 text-center"><i class="fa-solid fa-crosshairs text-yellow-300 mr-2"></i> Strategi Bentuk Soal STS</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl border border-white/20">
+                        <div class="bg-white/20 w-10 h-10 rounded-lg flex items-center justify-center font-bold mb-3">PGK</div>
+                        <h4 class="font-bold mb-2">Ganda Kompleks</h4>
+                        <p class="text-xs text-blue-100">Soal dengan jawaban benar <b>lebih dari satu</b>. Ciri-cirinya kotaknya persegi (checkbox). Baca teliti semua opsi!</p>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl border border-white/20">
+                        <div class="bg-white/20 w-10 h-10 rounded-lg flex items-center justify-center font-bold mb-3">BS</div>
+                        <h4 class="font-bold mb-2">Benar / Salah</h4>
+                        <p class="text-xs text-blue-100">Akan diberikan sebuah pernyataan. Kamu harus menganalisis apakah konsep hardware/jaringannya logis atau tidak.</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl border border-white/20">
+                        <div class="bg-white/20 w-10 h-10 rounded-lg flex items-center justify-center font-bold mb-3">MJD</div>
+                        <h4 class="font-bold mb-2">Menjodohkan</h4>
+                        <p class="text-xs text-blue-100">Biasanya berupa gambar hardware di kiri, dan nama/fungsinya di kanan. Hafalkan bentuk fisik komponen!</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl border border-white/20">
+                        <div class="bg-white/20 w-10 h-10 rounded-lg flex items-center justify-center font-bold mb-3">IJS</div>
+                        <h4 class="font-bold mb-2">Isian Singkat</h4>
+                        <p class="text-xs text-blue-100">Jawaban harus spesifik dan baku. Misal ditanya otak komputer, jawablah <i>"Processor"</i> atau <i>"CPU"</i>, bukan ketikan panjang.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Latihan CTA Section -->
+        <section id="quiz-cta" class="py-16 reveal text-center">
+            <div class="max-w-4xl mx-auto bg-white border border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl p-10 relative overflow-hidden">
+                <!-- Animated Background Blobs -->
+                <div class="absolute top-0 left-0 w-48 h-48 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
+                <div class="absolute top-0 right-0 w-48 h-48 bg-cyan-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
+
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-inner">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-800 mb-4">Uji Pemahamanmu Sekarang!</h2>
+                    <p class="text-slate-600 mb-8 max-w-xl mx-auto text-lg">
+                        Sudah selesai membaca rangkuman? Yuk, coba kerjakan simulasi soal STS (C4) untuk mengetahui seberapa siap dirimu.
+                    </p>
+                    <a href="quiz.html" class="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold py-4 px-10 rounded-full shadow-lg shadow-blue-500/30 transform transition-all hover:-translate-y-1 hover:scale-105 text-lg cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Mulai Quiz Latihan
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-8 relative z-10 text-center">
+        <p class="text-slate-500 text-sm font-medium">
+            Materi Pembelajaran Mandiri &copy; 2026 <br>
+            <span class="text-xs text-slate-400">Berdasarkan Kisi-Kisi STS Genap SMA Hangtuah 2 Sidoarjo</span>
+        </p>
+    </footer>
+
+    <!-- JavaScript for Scroll Animation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Navbar background change on scroll
+            const navbar = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-sm');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
